@@ -26,6 +26,12 @@ USEMODULE += unicoap_server
 # This silences it.
 USEMODULE += unicoap_driver_slipmux
 
+# Todo
+ifneq (,$(filter saul_default,$(USEMODULE)))
+  USEPKG += nanocbor
+  USEMODULE += senml_saul
+endif
+
 # If we are preparing for Jelly, we should use Jelly.
 # This sets up "make term" to use Jelly.
 RIOT_TERMINAL = jelly
